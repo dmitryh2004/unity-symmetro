@@ -70,6 +70,38 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.005018418, y: 0.0050184, z: 0.00062410336}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &113103317325773162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8540871839530414354}
+  m_Layer: 0
+  m_Name: Train wheel 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8540871839530414354
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113103317325773162}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.05, z: 6.215}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5623051337568512953}
+  m_Father: {fileID: 7420342147311336117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &124053686547740824
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,6 +3553,38 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.005018418, y: 0.0050184, z: 0.00062410336}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3197293182140468851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4866335660772661907}
+  m_Layer: 0
+  m_Name: Train wheel 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4866335660772661907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197293182140468851}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.05, z: -6.215}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4881403563059523765}
+  m_Father: {fileID: 7420342147311336117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3302546265269272003
 GameObject:
   m_ObjectHideFlags: 0
@@ -3619,11 +3683,11 @@ Transform:
   m_GameObject: {fileID: 3387004775370008338}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5000002, y: -0.49999985, z: -0.49999997, w: 0.5}
-  m_LocalPosition: {x: -0, y: 1.049999, z: 6.214999}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7420342147311336117}
+  m_Father: {fileID: 8540871839530414354}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8828702876621486350
 MeshFilter:
@@ -6437,11 +6501,11 @@ Transform:
   m_GameObject: {fileID: 5853494404095678065}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5000002, y: -0.49999985, z: -0.49999997, w: 0.5}
-  m_LocalPosition: {x: -0, y: 1.049999, z: -6.214999}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7420342147311336117}
+  m_Father: {fileID: 4866335660772661907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6141076195661283953
 MeshFilter:
@@ -8544,8 +8608,8 @@ Transform:
   - {fileID: 1546260702303550671}
   - {fileID: 3070181333255956003}
   - {fileID: 2475876366264374930}
-  - {fileID: 5623051337568512953}
-  - {fileID: 4881403563059523765}
+  - {fileID: 8540871839530414354}
+  - {fileID: 4866335660772661907}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8899378070484344010
@@ -8573,8 +8637,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 8150565936981976612}
+  wheelDistance: 12.43
   headJoint: {fileID: 4306091772299371114}
   tailJoint: {fileID: 960087935321896849}
+  headWheels: {fileID: 113103317325773162}
+  tailWheels: {fileID: 3197293182140468851}
   leftDoorsAnim: {fileID: 3421477896064760059}
   rightDoorsAnim: {fileID: 8190873879886313680}
   headVagon: {fileID: 0}
@@ -10438,7 +10505,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.2, z: 0.2}
+  m_Size: {x: 1.5, y: 0.2, z: 12.43}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &964368526779122974
 MonoBehaviour:

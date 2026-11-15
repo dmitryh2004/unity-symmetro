@@ -17,14 +17,73 @@ public class ControlPanelController : MonoBehaviour
             doorsLeft.SetState(leftDoorsOpened);
             doorsRight.SetState(rightDoorsOpened);
 
-            doorsLeft_s.ChangeState(leftDoorsOpened);
-            doorsRight_s.ChangeState(rightDoorsOpened);
+            doorsLeft_s.ChangeState(leftDoorsOpened, false);
+            doorsRight_s.ChangeState(rightDoorsOpened, false);
         }
         speedController.gameObject.SetActive(newState);
     }
 
-    public void UpdateSpeedSvetodiods()
+    public void UpdateSpeedSvetodiods(bool och, float currentAllowedSpeed, bool? nextOch = null, float? nextAllowedSpeed = null)
     {
-        
+        bool[] mask = new bool[6], nextMask = new bool[6];
+        mask[0] = och;
+        if (mask[0])
+        {
+            if (Mathf.Approximately(currentAllowedSpeed, 0f))
+            {
+                mask[1] = true;
+            }
+            else if (Mathf.Approximately(currentAllowedSpeed, 40f / 3.6f))
+            {
+                mask[2] = true;
+            }
+            else if (Mathf.Approximately(currentAllowedSpeed, 60f / 3.6f))
+            {
+                mask[3] = true;
+            }
+            else if (Mathf.Approximately(currentAllowedSpeed, 70f / 3.6f))
+            {
+                mask[4] = true;
+            }
+            else if (Mathf.Approximately(currentAllowedSpeed, 80f / 3.6f))
+            {
+                mask[5] = true;
+            }
+        }
+
+        if (nextOch != null)
+        {
+            nextMask[0] = (bool)nextOch;
+            if (!nextMask[0])
+            {
+                if (Mathf.Approximately((float)nextAllowedSpeed, 0f))
+                {
+                    nextMask[1] = true;
+                }
+                else if (Mathf.Approximately((float)nextAllowedSpeed, 40f / 3.6f))
+                {
+                    nextMask[2] = true;
+                }
+                else if (Mathf.Approximately((float)nextAllowedSpeed, 60f / 3.6f))
+                {
+                    nextMask[3] = true;
+                }
+                else if (Mathf.Approximately((float)nextAllowedSpeed, 70f / 3.6f))
+                {
+                    nextMask[4] = true;
+                }
+                else if (Mathf.Approximately((float)nextAllowedSpeed, 80f / 3.6f))
+                {
+                    nextMask[5] = true;
+                }
+            }
+        }
+
+        speedOch_s.ChangeState(mask[0] || nextMask[0], nextMask[0] && !mask[0]);
+        speed0_s.ChangeState(mask[1] || nextMask[1], nextMask[1] && !mask[1]);
+        speed40_s.ChangeState(mask[2] || nextMask[2], nextMask[2] && !mask[2]);
+        speed60_s.ChangeState(mask[3] || nextMask[3], nextMask[3] && !mask[3]);
+        speed70_s.ChangeState(mask[4] || nextMask[4], nextMask[4] && !mask[4]);
+        speed80_s.ChangeState(mask[5] || nextMask[5], nextMask[5] && !mask[5]);
     }
 }

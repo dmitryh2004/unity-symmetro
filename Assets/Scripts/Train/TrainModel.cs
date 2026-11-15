@@ -6,7 +6,8 @@ using UnityEngine.Splines;
 public class TrainModel : MonoBehaviour
 {
     [SerializeField] protected Rigidbody rb;
-    [SerializeField] GameObject headJoint, tailJoint;
+    [SerializeField] float wheelDistance = 6.215f * 2;
+    [SerializeField] GameObject headJoint, tailJoint, headWheels, tailWheels;
     [SerializeField] Animator leftDoorsAnim, rightDoorsAnim;
     [SerializeField] HeadTrainModel headVagon, tailVagon;
 
@@ -68,6 +69,8 @@ public class TrainModel : MonoBehaviour
         return rb;
     }
 
+    public float GetWheelDistance() => wheelDistance;
+
     public GameObject GetHeadJoint()
     {
         return headJoint;
@@ -76,6 +79,25 @@ public class TrainModel : MonoBehaviour
     public GameObject GetTailJoint()
     {
         return tailJoint;
+    }
+    public GameObject GetHeadWheels()
+    {
+        return headWheels;
+    }
+
+    public GameObject GetTailWheels()
+    {
+        return tailWheels;
+    }
+
+    public GameObject GetHeadWheelsCheckInvert()
+    {
+        return ShouldInvert() ? tailWheels : headWheels;
+    }
+
+    public GameObject GetTailWheelsCheckInvert()
+    {
+        return ShouldInvert() ? headWheels : tailWheels;
     }
 
     public bool IsPoweredUp() => (headVagon != null ? headVagon.IsActive() : false) || (tailVagon != null ? tailVagon.IsActive() : false);
@@ -232,7 +254,7 @@ public class TrainModel : MonoBehaviour
         var native = new NativeSpline(currentSpline);
         currentSplineLength = currentSpline.GetLength();
 
-        float3 localPosition = rail.transform.InverseTransformPoint(transform.position);
+        float3 localPosition = rail.transform.InverseTransformPoint(GetHeadWheelsCheckInvert().transform.position);
 
         SplineUtility.GetNearestPoint(native, localPosition, out float3 nearest, out float t);
         currentSplineDistance = SplineUtility.ConvertIndexUnit(native, t, PathIndexUnit.Normalized, PathIndexUnit.Distance);

@@ -3,8 +3,12 @@ using UnityEngine;
 public class ControlPanelSvetodiodController : MonoBehaviour
 {
     [SerializeField] Color color;
+    [SerializeField] float blinkPeriod = 0.5f;
     Material material;
-    bool active = false;
+    [SerializeField] bool active = false;
+    [SerializeField] bool blink = false;
+    bool currentBlinkState = true;
+    float timer = 0f;
 
     private void Awake()
     {
@@ -12,17 +16,41 @@ public class ControlPanelSvetodiodController : MonoBehaviour
     }
 
     private void Start() {
-        ChangeState(false);
+        ChangeState(false, false);
     }
 
-    public void ChangeState(bool state)
+    public void ChangeStateNoBlink(bool state)
+    {
+        ChangeState(state, false);
+    }
+    public void ChangeStateBlink(bool state)
+    {
+        ChangeState(state, true);
+    }
+
+    public void ChangeState(bool state, bool blink = false)
     {
         active = state;
+        this.blink = blink;
         UpdateLights();
     }
 
     void UpdateLights()
     {
-        material.SetColor("_EmissionColor", active ? color : Color.black);
+        material.SetColor("_EmissionColor", (active && currentBlinkState) ? color : Color.black);
+        timer = 0f;
+    }
+
+    private void Update()
+    {
+        if (active && blink)
+        {
+            timer += Time.deltaTime;
+            if (timer > blinkPeriod)
+            {
+                currentBlinkState = !currentBlinkState;
+                timer = 0f;
+            }
+        }
     }
 }

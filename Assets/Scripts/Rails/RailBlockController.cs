@@ -11,9 +11,11 @@ public class RailBlockController : MonoBehaviour
     [SerializeField] List<TrainModel> occupiers = new();
     [SerializeField] List<SvetoforBlockController> linkedSvetofors = new();
     [Tooltip("Максимальная скорость на участке в км/ч")][SerializeField] float maxAllowedSpeed = 60f;
+    [Tooltip("Флаг отсутствия частоты")][SerializeField] bool isOch = false;
 
     // Максимальная скорость в м/с.
     public float MaxAllowedSpeed => maxAllowedSpeed / 3.6f;
+    public bool IsOch => isOch;
     public bool IsOccupied() => occupied;
     public int GetNumberOfFreeNextBlocks()
     {
@@ -62,9 +64,9 @@ public class RailBlockController : MonoBehaviour
         }
         foreach (TrainModel tm in occupiers)
         {
-            if (tm is HeadTrainModel htm)
+            if (tm is HeadTrainModel htm && htm.IsActive())
             {
-                htm.SetRailBlockAllowedSpeed(MaxAllowedSpeed);
+                htm.SetRailBlockAllowedSpeed(MaxAllowedSpeed, IsOch, next1?.MaxAllowedSpeed, next1?.IsOch);
             }
         }
     }

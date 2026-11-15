@@ -53,7 +53,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.2, z: 0.2}
+  m_Size: {x: 1.5, y: 0.2, z: 12.43}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &9154154030977194999
 MonoBehaviour:
@@ -899,6 +899,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &380489155428735057
 GameObject:
   m_ObjectHideFlags: 0
@@ -1792,7 +1795,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 4410304485430200095}
         m_TargetAssemblyTypeName: ControlPanelSvetodiodController, Assembly-CSharp
-        m_MethodName: ChangeState
+        m_MethodName: ChangeStateNoBlink
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1834,6 +1837,38 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &720616476598815666
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6775563902637015393}
+  m_Layer: 0
+  m_Name: Train wheel 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6775563902637015393
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 720616476598815666}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.05, z: 6.215}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2955622036347406708}
+  m_Father: {fileID: 141639282994075768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &730317504352765758
 GameObject:
   m_ObjectHideFlags: 0
@@ -1934,6 +1969,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &741442830243824174
 GameObject:
   m_ObjectHideFlags: 0
@@ -2233,8 +2271,8 @@ Transform:
   - {fileID: 9010825586735137681}
   - {fileID: 8248349425021312514}
   - {fileID: 4072255971513106288}
-  - {fileID: 2955622036347406708}
-  - {fileID: 2644553470157165176}
+  - {fileID: 6775563902637015393}
+  - {fileID: 3262525947879308223}
   - {fileID: 7254281762450775009}
   - {fileID: 2730396044002721539}
   m_Father: {fileID: 0}
@@ -2266,8 +2304,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 7147831773650948378}
+  wheelDistance: 12.43
   headJoint: {fileID: 6687601723850178727}
   tailJoint: {fileID: 7664993597199766876}
+  headWheels: {fileID: 720616476598815666}
+  tailWheels: {fileID: 6353514900424486020}
   leftDoorsAnim: {fileID: 4145862659588168080}
   rightDoorsAnim: {fileID: 3945816097229732309}
   headVagon: {fileID: 0}
@@ -2301,6 +2342,8 @@ MonoBehaviour:
   doorLamp: {fileID: 1111950745004341594}
   alarmLampController: {fileID: 1539706735466282519}
   regularLampController: {fileID: 6862928959930535357}
+  railBlockAllowedSpeed: 25
+  isOch: 0
   active: 0
   lightsEnabled: 0
   forceInitializeVagons: 0
@@ -2679,6 +2722,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &861731315317112072
 GameObject:
   m_ObjectHideFlags: 0
@@ -4620,7 +4666,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 3428715896850805969}
         m_TargetAssemblyTypeName: ControlPanelSvetodiodController, Assembly-CSharp
-        m_MethodName: ChangeState
+        m_MethodName: ChangeStateNoBlink
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5294,6 +5340,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &2144368714685636069
 GameObject:
   m_ObjectHideFlags: 0
@@ -7311,6 +7360,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &3068115228872522015
 GameObject:
   m_ObjectHideFlags: 0
@@ -7521,6 +7573,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &3153532030972331323
 GameObject:
   m_ObjectHideFlags: 0
@@ -8467,6 +8522,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &3886117971997444822
 GameObject:
   m_ObjectHideFlags: 0
@@ -8565,11 +8623,11 @@ Transform:
   m_GameObject: {fileID: 3906494266999813308}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5000001, y: 0.49999988, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: -0, y: 1.049999, z: -6.2149997}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 141639282994075768}
+  m_Father: {fileID: 3262525947879308223}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3617535850373193916
 MeshFilter:
@@ -8745,6 +8803,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &4020192465924038361
 GameObject:
   m_ObjectHideFlags: 0
@@ -9465,6 +9526,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &4307780149349698815
 GameObject:
   m_ObjectHideFlags: 0
@@ -11506,6 +11570,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &4992311333120892816
 GameObject:
   m_ObjectHideFlags: 0
@@ -11659,6 +11726,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &5049472247575906063
 GameObject:
   m_ObjectHideFlags: 0
@@ -12091,11 +12161,11 @@ Transform:
   m_GameObject: {fileID: 5191633420068357599}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5000001, y: 0.49999988, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: -0, y: 1.049999, z: 6.2149997}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 141639282994075768}
+  m_Father: {fileID: 6775563902637015393}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2128152645573909443
 MeshFilter:
@@ -13044,6 +13114,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &5661044395957264866
 GameObject:
   m_ObjectHideFlags: 0
@@ -13874,6 +13947,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &6118503834820979775
 GameObject:
   m_ObjectHideFlags: 0
@@ -14093,6 +14169,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &6324775263122219468
 GameObject:
   m_ObjectHideFlags: 0
@@ -14232,6 +14311,38 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6353514900424486020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3262525947879308223}
+  m_Layer: 0
+  m_Name: Train wheel 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3262525947879308223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6353514900424486020}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.05, z: -6.215}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2644553470157165176}
+  m_Father: {fileID: 141639282994075768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6476889295085688959
 GameObject:
   m_ObjectHideFlags: 0
@@ -14523,6 +14634,12 @@ MonoBehaviour:
   doorsRight: {fileID: 7408333209987388360}
   doorsLeft_s: {fileID: 3428715896850805969}
   doorsRight_s: {fileID: 6980114539058318091}
+  speedOch_s: {fileID: 8967537125518535594}
+  speed0_s: {fileID: 3729006426406824036}
+  speed40_s: {fileID: 3663764478428040564}
+  speed60_s: {fileID: 480197312887385040}
+  speed70_s: {fileID: 64186053316148197}
+  speed80_s: {fileID: 5587451094690438688}
   speedController: {fileID: 9171744275174129135}
 --- !u!1 &6544409912151225639
 GameObject:
@@ -16486,7 +16603,7 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.6745098, g: 0.627451, b: 0.8666667, a: 1}
-  m_Intensity: 0.5
+  m_Intensity: 0.25
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -16872,6 +16989,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &7595506077943939273
 GameObject:
   m_ObjectHideFlags: 0
@@ -17692,6 +17812,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &7920475038137195903
 GameObject:
   m_ObjectHideFlags: 0
@@ -18267,6 +18390,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &8208574289939755808
 GameObject:
   m_ObjectHideFlags: 0
@@ -18437,6 +18563,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &8321450087964316743
 GameObject:
   m_ObjectHideFlags: 0
@@ -19013,7 +19142,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 6980114539058318091}
         m_TargetAssemblyTypeName: ControlPanelSvetodiodController, Assembly-CSharp
-        m_MethodName: ChangeState
+        m_MethodName: ChangeStateNoBlink
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -19860,6 +19989,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 0, g: 1, b: 0, a: 1}
+  blinkPeriod: 0.5
+  active: 0
+  blink: 0
 --- !u!1 &9063620944414848722
 GameObject:
   m_ObjectHideFlags: 0
