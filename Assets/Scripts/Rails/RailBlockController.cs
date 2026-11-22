@@ -17,7 +17,7 @@ public class RailBlockController : MonoBehaviour
     public float MaxAllowedSpeed => maxAllowedSpeed / 3.6f;
     public bool IsOch => isOch;
     public bool IsOccupied() => occupied;
-    public int GetNumberOfFreeNextBlocks()
+    public virtual int GetNumberOfFreeNextBlocks()
     {
         if (IsOccupied()) return 0;
         if (next1 != null && next1.IsOccupied()) return 1;

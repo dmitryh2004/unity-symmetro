@@ -27,7 +27,7 @@ public class ControlPanelController : MonoBehaviour
     {
         bool[] mask = new bool[6], nextMask = new bool[6];
         mask[0] = och;
-        if (mask[0])
+        if (!mask[0])
         {
             if (Mathf.Approximately(currentAllowedSpeed, 0f))
             {
@@ -78,6 +78,14 @@ public class ControlPanelController : MonoBehaviour
                 }
             }
         }
+
+        string debugString1 = "", debugString2 = "";
+        for (int i = 0; i < 6; i++)
+        {
+            debugString1 += mask[i] ? '1' : '0';
+            debugString2 += nextMask[i] ? '1' : '0';
+        }
+        Debug.Log($"Switching lights - enabled: {debugString1}, blink: {debugString2} (och = {och}, nextOch = {nextOch}, speed = {currentAllowedSpeed}, nextSpeed = {nextAllowedSpeed})");
 
         speedOch_s.ChangeState(mask[0] || nextMask[0], nextMask[0] && !mask[0]);
         speed0_s.ChangeState(mask[1] || nextMask[1], nextMask[1] && !mask[1]);

@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 5b7a8052a088f6046ae54cb2cffcfbb9, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -536,6 +536,118 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7672354492791091507, guid: 472494fb8087c8542b81c1f08f4dc7db, type: 3}
   m_PrefabInstance: {fileID: 8265092}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &16542796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 16542797}
+  - component: {fileID: 16542798}
+  m_Layer: 0
+  m_Name: Spline Prospect Vernadskogo - Corpus MP-1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &16542797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16542796}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.86602545, z: 0, w: 0.49999994}
+  m_LocalPosition: {x: -1407.839, y: 0, z: -941.111}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1519038072}
+  m_LocalEulerAnglesHint: {x: 0, y: -120, z: 0}
+--- !u!114 &16542798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16542796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 0
+        y: 0
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -5
+      TangentOut:
+        x: 0
+        y: 0
+        z: 5
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    - Position:
+        x: 0
+        y: 0
+        z: 26
+      TangentIn:
+        x: 0
+        y: 0
+        z: -5
+      TangentOut:
+        x: 0
+        y: 0
+        z: 5
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    m_MetaData:
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
 --- !u!1001 &25829760
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1202,6 +1314,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1079773522}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &41035734
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1783,6 +1898,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 968011684}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &52596059
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2221,6 +2339,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1613104557}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &66037777
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3447,6 +3568,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1079773522}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &107557828
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3586,6 +3710,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 883335499}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &112117387
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4838,6 +4965,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1844229300}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &159491018
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5591,6 +5721,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1246398064}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &179881898
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8660,6 +8793,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 955906389}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &239050696
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15392,6 +15528,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1844229300}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &363497120
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15599,6 +15738,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 2125173907}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &375064842
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19205,6 +19347,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 485344780}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &499157003
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22348,6 +22493,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1613104557}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &609413373
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23316,7 +23464,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &636904957
 MonoBehaviour:
@@ -24392,6 +24540,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 828031383}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &672237074
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25951,7 +26102,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &712355639
 MonoBehaviour:
@@ -28762,12 +28913,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 799675210}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.258819, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: -0, y: -0.258819, z: -0, w: 0.9659259}
   m_LocalPosition: {x: -1431.842, y: 0, z: -961.828}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
 --- !u!65 &799675212
 BoxCollider:
@@ -30596,7 +30747,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &841496580
 MonoBehaviour:
@@ -33109,6 +33260,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 397479567}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &891033585
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -33317,7 +33471,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &899884422
 MonoBehaviour:
@@ -34570,6 +34724,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 955906389}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &930402904
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35313,6 +35470,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1759965888}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &958989686
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35382,6 +35542,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 828031383}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &962993423
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35824,6 +35987,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 485344780}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &971646095
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41256,6 +41422,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 883335499}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1117673371
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41381,12 +41550,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1120047437}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.258819, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: -0, y: -0.258819, z: -0, w: 0.9659259}
   m_LocalPosition: {x: -1399.001, y: 0, z: -956.597}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
 --- !u!65 &1120047439
 BoxCollider:
@@ -41601,6 +41770,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 2125173907}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1127079752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -42086,6 +42258,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1643678554}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1144141619
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -42647,6 +42822,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 123151326}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1164060231
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -43892,7 +44070,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1196863047
 MonoBehaviour:
@@ -44553,6 +44731,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 535853296}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1211371837
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -44622,6 +44803,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1057109676}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1223285536
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -47347,6 +47531,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1643678554}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1302069109
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -48480,6 +48667,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 922169009}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1319268056
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -50151,6 +50341,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1057109676}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1346817706
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -50395,6 +50588,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 922169009}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1355150175
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -50677,6 +50873,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 123151326}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1367113392
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -54337,6 +54536,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1246398064}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1471274821
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -54812,6 +55014,118 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 582746887374384191, guid: d068464605a737f4f9cf88421f044cba, type: 3}
   m_PrefabInstance: {fileID: 1495525420}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1497785491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1497785492}
+  - component: {fileID: 1497785493}
+  m_Layer: 0
+  m_Name: Spline Corpus MP-1 - Prospect Vernadskogo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1497785492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497785491}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.86602545, z: 0, w: 0.49999994}
+  m_LocalPosition: {x: -1398.92, y: 0, z: -956.56}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1519038072}
+  m_LocalEulerAnglesHint: {x: 0, y: -120, z: 0}
+--- !u!114 &1497785493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497785491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 0
+        y: 0
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -5
+      TangentOut:
+        x: 0
+        y: 0
+        z: 5
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    - Position:
+        x: 0
+        y: 0
+        z: 26
+      TangentIn:
+        x: 0
+        y: 0
+        z: -5
+      TangentOut:
+        x: 0
+        y: 0
+        z: 5
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    m_MetaData:
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
 --- !u!1001 &1498450832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55474,20 +55788,9 @@ Transform:
   - {fileID: 1375025564}
   - {fileID: 531491339}
   - {fileID: 1267529806}
-  - {fileID: 2081970849}
-  - {fileID: 1120047438}
-  - {fileID: 799675211}
-  - {fileID: 1568451111}
-  - {fileID: 2069411731}
-  - {fileID: 1561723505}
-  - {fileID: 636904956}
-  - {fileID: 1196863046}
-  - {fileID: 2040440534}
-  - {fileID: 841496579}
-  - {fileID: 899884421}
-  - {fileID: 1714901094}
-  - {fileID: 1561517560}
-  - {fileID: 712355638}
+  - {fileID: 16542797}
+  - {fileID: 1497785492}
+  - {fileID: 1987529064}
   m_Father: {fileID: 49138222}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1535490469
@@ -56124,7 +56427,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1561517561
 MonoBehaviour:
@@ -56232,12 +56535,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1561723504}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.258819, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: -0, y: -0.258819, z: -0, w: 0.9659259}
   m_LocalPosition: {x: -1448.31, y: 0, z: -978.136}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
 --- !u!65 &1561723506
 BoxCollider:
@@ -56795,12 +57098,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1568451110}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.258819, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: -0, y: -0.258819, z: -0, w: 0.9659259}
   m_LocalPosition: {x: -1428.894, y: 0, z: -966.933}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
 --- !u!65 &1568451112
 BoxCollider:
@@ -60814,6 +61117,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 535853296}
   input: 1
   output: 0
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1708013713
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -60865,7 +61171,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1714901095
 MonoBehaviour:
@@ -61807,6 +62113,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 968011684}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1744600730
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -64620,6 +64929,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 397479567}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1834996072
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -70630,6 +70942,70 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1987529063
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987529064}
+  - component: {fileID: 1987529065}
+  m_Layer: 0
+  m_Name: Prospect Vernadskogo deadlock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1987529064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987529063}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 636904956}
+  - {fileID: 1196863046}
+  - {fileID: 2040440534}
+  - {fileID: 841496579}
+  - {fileID: 899884421}
+  - {fileID: 1714901094}
+  - {fileID: 1561517560}
+  - {fileID: 712355638}
+  - {fileID: 2081970849}
+  - {fileID: 1120047438}
+  - {fileID: 799675211}
+  - {fileID: 1568451111}
+  - {fileID: 2069411731}
+  - {fileID: 1561723505}
+  m_Father: {fileID: 1519038072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1987529065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987529063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6971274f348b3c3468e019cec9cd416e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  junctions: []
+  svetofors: []
+  currentConfiguration: 0
+  configurations:
+  - junctionsState: 
+    svetoforStates: 
 --- !u!1 &1988244887
 GameObject:
   m_ObjectHideFlags: 0
@@ -70715,6 +71091,9 @@ MonoBehaviour:
   linkedRailBlock: {fileID: 1759965888}
   input: 0
   output: 1
+  oneDirectional: 0
+  splinePosition: 0
+  attachedSpline: {fileID: 0}
 --- !u!65 &1989265246
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -72342,7 +72721,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2040440535
 MonoBehaviour:
@@ -72957,12 +73336,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2069411730}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.258819, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: -0, y: -0.258819, z: -0, w: 0.9659259}
   m_LocalPosition: {x: -1451.258, y: 0, z: -973.031}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
 --- !u!65 &2069411732
 BoxCollider:
@@ -73450,12 +73829,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081970848}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.258819, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: -0, y: -0.258819, z: -0, w: 0.9659259}
   m_LocalPosition: {x: -1407.83, y: 0, z: -941.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519038072}
+  m_Father: {fileID: 1987529064}
   m_LocalEulerAnglesHint: {x: 0, y: -30, z: 0}
 --- !u!65 &2081970850
 BoxCollider:

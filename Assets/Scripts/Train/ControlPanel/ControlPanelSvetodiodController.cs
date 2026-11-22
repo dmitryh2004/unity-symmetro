@@ -32,6 +32,8 @@ public class ControlPanelSvetodiodController : MonoBehaviour
     {
         active = state;
         this.blink = blink;
+        currentBlinkState = true;
+        timer = 0f;
         UpdateLights();
     }
 
@@ -51,6 +53,10 @@ public class ControlPanelSvetodiodController : MonoBehaviour
                 currentBlinkState = !currentBlinkState;
                 timer = 0f;
             }
+        }
+        else
+        {
+            timer = 0f;
         }
     }
 }
