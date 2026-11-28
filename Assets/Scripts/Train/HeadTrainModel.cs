@@ -11,6 +11,7 @@ public class HeadTrainModel : TrainModel
 
     [Header("Head part management")]
     [SerializeField] bool active;
+    bool initialized = false;
     [SerializeField] bool lightsEnabled;
     [SerializeField] bool forceInitializeVagons = false;
     [SerializeField] List<LightRenderController> headLights = new ();
@@ -34,11 +35,11 @@ public class HeadTrainModel : TrainModel
     [SerializeField] private bool endIsDeadEnd = false;
     [SerializeField] private float deadEndPosition = -1f;
 
-    [Header("Настройки оптимизации истории")]
-    [Tooltip("Записывать точку, если поезд проехал это расстояние (в метрах)")]
+    [Header("РќР°СЃС‚СЂРѕР№РєРё РѕРїС‚РёРјРёР·Р°С†РёРё РёСЃС‚РѕСЂРёРё")]
+    [Tooltip("Р—Р°РїРёСЃС‹РІР°С‚СЊ С‚РѕС‡РєСѓ, РµСЃР»Рё РїРѕРµР·Рґ РїСЂРѕРµС…Р°Р» СЌС‚Рѕ СЂР°СЃСЃС‚РѕСЏРЅРёРµ (РІ РјРµС‚СЂР°С…)")]
     [SerializeField] private float recordingDistanceStep = 0.25f;
 
-    [Tooltip("Записывать точку, если поезд повернулся на этот угол (в градусах)")]
+    [Tooltip("Р—Р°РїРёСЃС‹РІР°С‚СЊ С‚РѕС‡РєСѓ, РµСЃР»Рё РїРѕРµР·Рґ РїРѕРІРµСЂРЅСѓР»СЃСЏ РЅР° СЌС‚РѕС‚ СѓРіРѕР» (РІ РіСЂР°РґСѓСЃР°С…)")]
     [SerializeField] private float recordingAngleStep = 2.0f;
 
     [Header("Head panel")]
@@ -94,14 +95,14 @@ public class HeadTrainModel : TrainModel
     }
 
     /// <summary>
-    /// Вспомогательный метод для получения продольного смещения передней тележки от центра вагона (без учета высоты Y).
+    /// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РјРµС‚РѕРґ РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ РїСЂРѕРґРѕР»СЊРЅРѕРіРѕ СЃРјРµС‰РµРЅРёСЏ РїРµСЂРµРґРЅРµР№ С‚РµР»РµР¶РєРё РѕС‚ С†РµРЅС‚СЂР° РІР°РіРѕРЅР° (Р±РµР· СѓС‡РµС‚Р° РІС‹СЃРѕС‚С‹ Y).
     /// </summary>
     private float GetFrontBogieForwardOffset(TrainModel vagon)
     {
         Transform headWheels = vagon.GetHeadWheelsCheckInvert().transform;
         if (headWheels == null) return 0f;
 
-        // Переводим позицию тележки в локальные координаты вагона и берем продольную ось Z
+        // РџРµСЂРµРІРѕРґРёРј РїРѕР·РёС†РёСЋ С‚РµР»РµР¶РєРё РІ Р»РѕРєР°Р»СЊРЅС‹Рµ РєРѕРѕСЂРґРёРЅР°С‚С‹ РІР°РіРѕРЅР° Рё Р±РµСЂРµРј РїСЂРѕРґРѕР»СЊРЅСѓСЋ РѕСЃСЊ Z
         Vector3 localBogiePos = vagon.transform.InverseTransformPoint(headWheels.position);
         return Mathf.Abs(localBogiePos.z);
     }
@@ -109,7 +110,13 @@ public class HeadTrainModel : TrainModel
     private void InitializeVagons()
     {
         if (rail == null || rail.Spline == null) return;
+        initialized = false;
+
         currentSpline = rail.Spline;
+
+        // РѕС‚РєР»СЋС‡Р°РµРј EntityAttachmentZone РЅР° РІСЂРµРјСЏ РёРЅРёС†РёР°Р»РёР·Р°С†РёРё, С‡С‚РѕР±С‹ РёРіСЂРѕРє РЅРµ РґРµСЂРіР°Р»СЃСЏ
+        EntityAttachmentZone eaz = GetComponentInChildren<EntityAttachmentZone>();
+        eaz.SetActive(false);
 
         InitializeCurrentSpline();
 
@@ -122,7 +129,7 @@ public class HeadTrainModel : TrainModel
         {
             if (vagon != this) totalTrainLength += vagonSpacing;
         }
-        // Запас длины истории на базу последнего вагона и смещение головной тележки
+        // Р—Р°РїР°СЃ РґР»РёРЅС‹ РёСЃС‚РѕСЂРёРё РЅР° Р±Р°Р·Сѓ РїРѕСЃР»РµРґРЅРµРіРѕ РІР°РіРѕРЅР° Рё СЃРјРµС‰РµРЅРёРµ РіРѕР»РѕРІРЅРѕР№ С‚РµР»РµР¶РєРё
         totalTrainLength += 25f;
 
         float initStep = 0.2f;
@@ -131,7 +138,7 @@ public class HeadTrainModel : TrainModel
 
         int stepsCount = Mathf.CeilToInt(totalTrainLength / initStep);
 
-        // Генерируем историю путей назад от текущей позиции передней тележки головного вагона
+        // Р“РµРЅРµСЂРёСЂСѓРµРј РёСЃС‚РѕСЂРёСЋ РїСѓС‚РµР№ РЅР°Р·Р°Рґ РѕС‚ С‚РµРєСѓС‰РµР№ РїРѕР·РёС†РёРё РїРµСЂРµРґРЅРµР№ С‚РµР»РµР¶РєРё РіРѕР»РѕРІРЅРѕРіРѕ РІР°РіРѕРЅР°
         for (int i = stepsCount; i >= 0; i--)
         {
             float d = i * initStep * historyDirectionModifier;
@@ -168,9 +175,17 @@ public class HeadTrainModel : TrainModel
             });
         }
 
-        // 1. Выставляем на старте САМ ГОЛОВНОЙ ВАГОН по его передней и задней тележкам
-        // В точке 0 истории находится передняя тележка головы, значит её центр смещен назад на headFrontBogieOffset
+        // 1. Р’С‹СЃС‚Р°РІР»СЏРµРј РЅР° СЃС‚Р°СЂС‚Рµ РЎРђРњ Р“РћР›РћР’РќРћР™ Р’РђР“РћРќ РїРѕ РµРіРѕ РїРµСЂРµРґРЅРµР№ Рё Р·Р°РґРЅРµР№ С‚РµР»РµР¶РєР°Рј
+        // Р’ С‚РѕС‡РєРµ 0 РёСЃС‚РѕСЂРёРё РЅР°С…РѕРґРёС‚СЃСЏ РїРµСЂРµРґРЅСЏСЏ С‚РµР»РµР¶РєР° РіРѕР»РѕРІС‹, Р·РЅР°С‡РёС‚ РµС‘ С†РµРЅС‚СЂ СЃРјРµС‰РµРЅ РЅР°Р·Р°Рґ РЅР° headFrontBogieOffset
         float headFrontBogieOffset = GetFrontBogieForwardOffset(this);
+
+        _latestLivePoint = new PathPoint
+        {
+            position = GetHeadWheelsCheckInvert().transform.position,
+            rotation = GetHeadWheelsCheckInvert().transform.rotation,
+            distanceAtPoint = totalDrivenDistance
+        };
+
         CalculateVagonTransformByBogies(this, -headFrontBogieOffset, out Vector3 headCenterPos, out Quaternion headCenterRot, out Quaternion frontBogieRot, out Quaternion rearBogieRot);
 
         transform.position = headCenterPos;
@@ -182,14 +197,14 @@ public class HeadTrainModel : TrainModel
         }
         ApplyBogiesRotation(this, frontBogieRot, rearBogieRot);
 
-        // 2. Выставляем все ведомые вагоны
+        // 2. Р’С‹СЃС‚Р°РІР»СЏРµРј РІСЃРµ РІРµРґРѕРјС‹Рµ РІР°РіРѕРЅС‹
         float accumulatedOffset = 0f;
         foreach (TrainModel vagon in chainedVagons)
         {
             if (vagon == this) continue;
 
             accumulatedOffset += vagonSpacing;
-            // Вычитаем headFrontBogieOffset, так как отсчет истории (0) начинается от передней тележки головы, а не от центра головы
+            // Р’С‹С‡РёС‚Р°РµРј headFrontBogieOffset, С‚Р°Рє РєР°Рє РѕС‚СЃС‡РµС‚ РёСЃС‚РѕСЂРёРё (0) РЅР°С‡РёРЅР°РµС‚СЃСЏ РѕС‚ РїРµСЂРµРґРЅРµР№ С‚РµР»РµР¶РєРё РіРѕР»РѕРІС‹, Р° РЅРµ РѕС‚ С†РµРЅС‚СЂР° РіРѕР»РѕРІС‹
             float targetCenterHistoryDist = -(accumulatedOffset + headFrontBogieOffset);
 
             CalculateVagonTransformByBogies(vagon, targetCenterHistoryDist, out Vector3 vagonCenterPos, out Quaternion finalVagonRot, out Quaternion frontBogieRot1, out Quaternion rearBogieRot1);
@@ -205,11 +220,14 @@ public class HeadTrainModel : TrainModel
             }
             ApplyBogiesRotation(vagon, frontBogieRot1, rearBogieRot1);
         }
+
+        eaz.SetActive(true);
+        initialized = true;
     }
 
     public float GetMaxPossibleSpeed()
     {
-        float maxAllowedSpeed = 25f; // из-за тупиков
+        float maxAllowedSpeed = 25f; // РёР·-Р·Р° С‚СѓРїРёРєРѕРІ
         if (isDeadEnd)
         {
             float remainingDistance = 0f;
@@ -228,9 +246,9 @@ public class HeadTrainModel : TrainModel
 
     private void FixedUpdate()
     {
-        if (!active) return;
+        if (!active || !initialized) return;
 
-        // 1. Физика активной головы
+        // 1. Р¤РёР·РёРєР° Р°РєС‚РёРІРЅРѕР№ РіРѕР»РѕРІС‹
         float maxPossibleSpeed = GetMaxPossibleSpeed();
 
         float newSpeedMagnitude = Mathf.Clamp(Mathf.Abs(currentSpeedMagnitude) - frictionDeceleration * Time.fixedDeltaTime, 0f, maxPossibleSpeed);
@@ -257,7 +275,7 @@ public class HeadTrainModel : TrainModel
         float deltaDistance = currentSpeedMagnitude * Time.fixedDeltaTime * headDirectionSign * driveDirectionModifier;
         currentSplineDistance += deltaDistance;
 
-        // 2. Расчет позиции ПЕРЕДНЕЙ ТЕЛЕЖКИ головного вагона на сплайне
+        // 2. Р Р°СЃС‡РµС‚ РїРѕР·РёС†РёРё РџР•Р Р•Р”РќР•Р™ РўР•Р›Р•Р–РљР РіРѕР»РѕРІРЅРѕРіРѕ РІР°РіРѕРЅР° РЅР° СЃРїР»Р°Р№РЅРµ
         var native = new NativeSpline(currentSpline);
         float t = native.ConvertIndexUnit(currentSplineDistance, PathIndexUnit.Distance, PathIndexUnit.Normalized);
 
@@ -272,7 +290,7 @@ public class HeadTrainModel : TrainModel
         var axisRemapRotation = Quaternion.Inverse(Quaternion.LookRotation(new Vector3(0, 0, 1), new Vector3(0, 1, 0)));
         Quaternion baseWorldRotation = Quaternion.LookRotation(worldForward, worldUp) * axisRemapRotation;
 
-        // 3. Запись истории движения передней тележки головного вагона
+        // 3. Р—Р°РїРёСЃСЊ РёСЃС‚РѕСЂРёРё РґРІРёР¶РµРЅРёСЏ РїРµСЂРµРґРЅРµР№ С‚РµР»РµР¶РєРё РіРѕР»РѕРІРЅРѕРіРѕ РІР°РіРѕРЅР°
         totalDrivenDistance += Mathf.Abs(deltaDistance);
 
         _latestLivePoint = new PathPoint
@@ -284,7 +302,7 @@ public class HeadTrainModel : TrainModel
 
         RecordCustomPosition(worldHeadBogiePosition, baseWorldRotation, totalDrivenDistance, forceRecord: false);
 
-        // 4. Вычисляем позицию и поворот центра ГОЛОВНОГО вагона по его передней и задней тележкам
+        // 4. Р’С‹С‡РёСЃР»СЏРµРј РїРѕР·РёС†РёСЋ Рё РїРѕРІРѕСЂРѕС‚ С†РµРЅС‚СЂР° Р“РћР›РћР’РќРћР“Рћ РІР°РіРѕРЅР° РїРѕ РµРіРѕ РїРµСЂРµРґРЅРµР№ Рё Р·Р°РґРЅРµР№ С‚РµР»РµР¶РєР°Рј
         float headFrontBogieOffset = GetFrontBogieForwardOffset(this);
         float headCenterHistoryDist = totalDrivenDistance - headFrontBogieOffset;
 
@@ -294,7 +312,7 @@ public class HeadTrainModel : TrainModel
         rb.MoveRotation(finalHeadRotation);
         ApplyBogiesRotation(this, frontBogieRot, rearBogieRot);
 
-        // 5. Позиционирование ведомых вагонов по тележкам через историю
+        // 5. РџРѕР·РёС†РёРѕРЅРёСЂРѕРІР°РЅРёРµ РІРµРґРѕРјС‹С… РІР°РіРѕРЅРѕРІ РїРѕ С‚РµР»РµР¶РєР°Рј С‡РµСЂРµР· РёСЃС‚РѕСЂРёСЋ
         float accumulatedOffset = 0f;
         foreach (TrainModel vagon in chainedVagons)
         {
@@ -312,7 +330,7 @@ public class HeadTrainModel : TrainModel
     }
 
     /// <summary>
-    /// Вычисляет позицию и вращение центра вагона на основе положений его передней и задней тележек.
+    /// Р’С‹С‡РёСЃР»СЏРµС‚ РїРѕР·РёС†РёСЋ Рё РІСЂР°С‰РµРЅРёРµ С†РµРЅС‚СЂР° РІР°РіРѕРЅР° РЅР° РѕСЃРЅРѕРІРµ РїРѕР»РѕР¶РµРЅРёР№ РµРіРѕ РїРµСЂРµРґРЅРµР№ Рё Р·Р°РґРЅРµР№ С‚РµР»РµР¶РµРє.
     /// </summary>
     private void CalculateVagonTransformByBogies(TrainModel vagon, float targetCenterHistoryDistance, out Vector3 centerPosition,
         out Quaternion centerRotation,
@@ -332,28 +350,28 @@ public class HeadTrainModel : TrainModel
             return;
         }
 
-        // Вычисляем продольные смещения тележек в локальных координатах вагона (без влияния высоты Y)
+        // Р’С‹С‡РёСЃР»СЏРµРј РїСЂРѕРґРѕР»СЊРЅС‹Рµ СЃРјРµС‰РµРЅРёСЏ С‚РµР»РµР¶РµРє РІ Р»РѕРєР°Р»СЊРЅС‹С… РєРѕРѕСЂРґРёРЅР°С‚Р°С… РІР°РіРѕРЅР° (Р±РµР· РІР»РёСЏРЅРёСЏ РІС‹СЃРѕС‚С‹ Y)
         Vector3 localHeadWheels = vagon.transform.InverseTransformPoint(headWheels.position);
         Vector3 localTailWheels = vagon.transform.InverseTransformPoint(tailWheels.position);
 
         float frontBogieOffsetFromCenter = Mathf.Abs(localHeadWheels.z);
-        // Точная жесткая база между шкворнями тележек по прямой
+        // РўРѕС‡РЅР°СЏ Р¶РµСЃС‚РєР°СЏ Р±Р°Р·Р° РјРµР¶РґСѓ С€РєРІРѕСЂРЅСЏРјРё С‚РµР»РµР¶РµРє РїРѕ РїСЂСЏРјРѕР№
         float wheelbase = Vector3.Distance(headWheels.position, tailWheels.position);
 
-        // Точка передней тележки в истории (для головного вагона это будет ровно totalDrivenDistance)
+        // РўРѕС‡РєР° РїРµСЂРµРґРЅРµР№ С‚РµР»РµР¶РєРё РІ РёСЃС‚РѕСЂРёРё (РґР»СЏ РіРѕР»РѕРІРЅРѕРіРѕ РІР°РіРѕРЅР° СЌС‚Рѕ Р±СѓРґРµС‚ СЂРѕРІРЅРѕ totalDrivenDistance)
         float headBogieHistoryDist = targetCenterHistoryDistance + frontBogieOffsetFromCenter;
         PathPoint headBogiePoint = GetPointFromHistory(headBogieHistoryDist);
-        // Бинарный поиск задней тележки в истории на расстоянии wheelbase по прямой
+        // Р‘РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє Р·Р°РґРЅРµР№ С‚РµР»РµР¶РєРё РІ РёСЃС‚РѕСЂРёРё РЅР° СЂР°СЃСЃС‚РѕСЏРЅРёРё wheelbase РїРѕ РїСЂСЏРјРѕР№
         PathPoint tailBogiePoint = FindPointAtDirectDistanceInHistory(headBogiePoint.position, headBogieHistoryDist, wheelbase);
 
-        // Вычисляем вращения для обеих тележек по их точкам в истории
+        // Р’С‹С‡РёСЃР»СЏРµРј РІСЂР°С‰РµРЅРёСЏ РґР»СЏ РѕР±РµРёС… С‚РµР»РµР¶РµРє РїРѕ РёС… С‚РѕС‡РєР°Рј РІ РёСЃС‚РѕСЂРёРё
         headBogieRotation = CalculateVagonRotation(vagon, headBogiePoint.rotation);
         tailBogieRotation = CalculateVagonRotation(vagon, tailBogiePoint.rotation);
 
-        // Центр вагона между тележками
+        // Р¦РµРЅС‚СЂ РІР°РіРѕРЅР° РјРµР¶РґСѓ С‚РµР»РµР¶РєР°РјРё
         float centerRatio = (wheelbase > 0.001f) ? (frontBogieOffsetFromCenter / wheelbase) : 0.5f;
         centerPosition = Vector3.Lerp(headBogiePoint.position, tailBogiePoint.position, Mathf.Clamp01(centerRatio));
-        // Направление кузова вагона от задней тележки к передней
+        // РќР°РїСЂР°РІР»РµРЅРёРµ РєСѓР·РѕРІР° РІР°РіРѕРЅР° РѕС‚ Р·Р°РґРЅРµР№ С‚РµР»РµР¶РєРё Рє РїРµСЂРµРґРЅРµР№
         Vector3 bogieForward = (headBogiePoint.position - tailBogiePoint.position).normalized;
         Vector3 headUp = headBogiePoint.rotation * Vector3.up;
         Vector3 tailUp = tailBogiePoint.rotation * Vector3.up;
@@ -370,10 +388,12 @@ public class HeadTrainModel : TrainModel
             baseBogieRotation = headBogiePoint.rotation;
         }
         centerRotation = CalculateVagonRotation(vagon, baseBogieRotation);
+        // Debug.Log($"vagon {vagon.gameObject.name}: position = {centerPosition}, rotation = {centerRotation}, " +
+        // $"headBogiePoint = {headBogiePoint.position}, rearBogiePoint = {tailBogiePoint.position}");
     }
 
     /// 
-    /// Применяет мировое вращение к передней и задней тележкам вагона.
+    /// РџСЂРёРјРµРЅСЏРµС‚ РјРёСЂРѕРІРѕРµ РІСЂР°С‰РµРЅРёРµ Рє РїРµСЂРµРґРЅРµР№ Рё Р·Р°РґРЅРµР№ С‚РµР»РµР¶РєР°Рј РІР°РіРѕРЅР°.
     /// 
     private void ApplyBogiesRotation(TrainModel vagon, Quaternion headBogieRot, Quaternion tailBogieRot)
     {
@@ -390,7 +410,7 @@ public class HeadTrainModel : TrainModel
     }
 
     /// 
-    /// Бинарный поиск точки в истории позади startHistoryDist, находящейся на точном расстоянии directDistance по прямой от startWorldPos.
+    /// Р‘РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє С‚РѕС‡РєРё РІ РёСЃС‚РѕСЂРёРё РїРѕР·Р°РґРё startHistoryDist, РЅР°С…РѕРґСЏС‰РµР№СЃСЏ РЅР° С‚РѕС‡РЅРѕРј СЂР°СЃСЃС‚РѕСЏРЅРёРё directDistance РїРѕ РїСЂСЏРјРѕР№ РѕС‚ startWorldPos.
     /// 
     private PathPoint FindPointAtDirectDistanceInHistory(Vector3 startWorldPos, float startHistoryDist, float directDistance)
     {
@@ -417,7 +437,7 @@ public class HeadTrainModel : TrainModel
     }
 
 
-    // Вспомогательный метод расчета вращения (остается из прошлого ответа)
+    // Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РјРµС‚РѕРґ СЂР°СЃС‡РµС‚Р° РІСЂР°С‰РµРЅРёСЏ (РѕСЃС‚Р°РµС‚СЃСЏ РёР· РїСЂРѕС€Р»РѕРіРѕ РѕС‚РІРµС‚Р°)
     private Quaternion CalculateVagonRotation(TrainModel vagon, Quaternion baseSplineRotation)
     {
         float headDirectionSign = GetSplineDirectionSign();
@@ -454,19 +474,19 @@ public class HeadTrainModel : TrainModel
         }
     }
 
-    // Метод GetPointFromHistory остается прежним (бинарный поиск с Lerp/Slerp)
+    // РњРµС‚РѕРґ GetPointFromHistory РѕСЃС‚Р°РµС‚СЃСЏ РїСЂРµР¶РЅРёРј (Р±РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє СЃ Lerp/Slerp)
     private PathPoint GetPointFromHistory(float targetDistance)
     {
         if (pathHistory.Count == 0)
             return _latestLivePoint.distanceAtPoint > 0f ? _latestLivePoint : new PathPoint { position = rb.position, rotation = rb.rotation };
 
-        // Если запрос ушел в прошлое дальше самой старой точки
+        // Р•СЃР»Рё Р·Р°РїСЂРѕСЃ СѓС€РµР» РІ РїСЂРѕС€Р»РѕРµ РґР°Р»СЊС€Рµ СЃР°РјРѕР№ СЃС‚Р°СЂРѕР№ С‚РѕС‡РєРё
         if (targetDistance <= pathHistory[0].distanceAtPoint)
             return pathHistory[0];
 
         PathPoint lastRecorded = pathHistory[pathHistory.Count - 1];
 
-        // ИСПРАВЛЕНИЕ РЫВКОВ: Если цель находится между последней записанной точкой и текущим кадром (_latestLivePoint)
+        // РРЎРџР РђР’Р›Р•РќРР• Р Р«Р’РљРћР’: Р•СЃР»Рё С†РµР»СЊ РЅР°С…РѕРґРёС‚СЃСЏ РјРµР¶РґСѓ РїРѕСЃР»РµРґРЅРµР№ Р·Р°РїРёСЃР°РЅРЅРѕР№ С‚РѕС‡РєРѕР№ Рё С‚РµРєСѓС‰РёРј РєР°РґСЂРѕРј (_latestLivePoint)
         if (targetDistance >= lastRecorded.distanceAtPoint)
         {
             if (targetDistance >= _latestLivePoint.distanceAtPoint)
@@ -483,7 +503,7 @@ public class HeadTrainModel : TrainModel
             };
         }
 
-        // Стандартный бинарный поиск по записанной истории
+        // РЎС‚Р°РЅРґР°СЂС‚РЅС‹Р№ Р±РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє РїРѕ Р·Р°РїРёСЃР°РЅРЅРѕР№ РёСЃС‚РѕСЂРёРё
         int low = 0;
         int high = pathHistory.Count - 1;
         while (low <= high)

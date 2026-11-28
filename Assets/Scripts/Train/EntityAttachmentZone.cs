@@ -4,6 +4,10 @@ using System.Collections.Generic;
 public class EntityAttachmentZone : MonoBehaviour
 {
     [SerializeField] private List<SeatableEntityMover> _entitiesInside = new();
+    bool active = true;
+
+    public bool IsActive => active;
+    public void SetActive(bool active) => this.active = active;
 
 	public void AddNewEntity(SeatableEntity entity) {
 		if (entity != null && !_entitiesInside.Contains(entity.GetMover()))
@@ -63,6 +67,8 @@ public class EntityAttachmentZone : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!IsActive) return;
+
         // Вычисляем линейную и угловую скорость транспорта
         var dt = Time.fixedDeltaTime;
         if (dt > 0f)
