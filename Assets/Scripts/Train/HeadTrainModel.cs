@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
 
 public class HeadTrainModel : TrainModel
 {
+    [Header("Rail blocks")]
     [SerializeField] float railBlockAllowedSpeed = 25f;
     [SerializeField] bool isOch = false;
     [SerializeField] float? nextRailBlockAllowedSpeed = null;
@@ -118,6 +120,9 @@ public class HeadTrainModel : TrainModel
         EntityAttachmentZone eaz = GetComponentInChildren<EntityAttachmentZone>();
         eaz.SetActive(false);
 
+        // сохраняем позиции всех сущностей в entity attachment zone
+        eaz.SaveEntityPositions();
+
         InitializeCurrentSpline();
 
         ResetHistory();
@@ -178,16 +183,15 @@ public class HeadTrainModel : TrainModel
         // 1. Выставляем на старте САМ ГОЛОВНОЙ ВАГОН по его передней и задней тележкам
         // В точке 0 истории находится передняя тележка головы, значит её центр смещен назад на headFrontBogieOffset
         float headFrontBogieOffset = GetFrontBogieForwardOffset(this);
-
+        SplineUtility.GetNearestPoint(native, GetHeadWheelsCheckInvert().transform.position, out float3 headWheelsSplinePosition, out float tt);
         _latestLivePoint = new PathPoint
         {
-            position = GetHeadWheelsCheckInvert().transform.position,
+            position = headWheelsSplinePosition,
             rotation = GetHeadWheelsCheckInvert().transform.rotation,
             distanceAtPoint = totalDrivenDistance
         };
 
         CalculateVagonTransformByBogies(this, -headFrontBogieOffset, out Vector3 headCenterPos, out Quaternion headCenterRot, out Quaternion frontBogieRot, out Quaternion rearBogieRot);
-
         transform.position = headCenterPos;
         transform.rotation = headCenterRot;
         if (rb != null)
@@ -221,7 +225,10 @@ public class HeadTrainModel : TrainModel
             ApplyBogiesRotation(vagon, frontBogieRot1, rearBogieRot1);
         }
 
+        // возвращаем позиции всех сущностей в entity attachment zone и включаем ее
+        eaz.RestoreEntityPositions();
         eaz.SetActive(true);
+        
         initialized = true;
     }
 
@@ -371,6 +378,7 @@ public class HeadTrainModel : TrainModel
         // Центр вагона между тележками
         float centerRatio = (wheelbase > 0.001f) ? (frontBogieOffsetFromCenter / wheelbase) : 0.5f;
         centerPosition = Vector3.Lerp(headBogiePoint.position, tailBogiePoint.position, Mathf.Clamp01(centerRatio));
+
         // Направление кузова вагона от задней тележки к передней
         Vector3 bogieForward = (headBogiePoint.position - tailBogiePoint.position).normalized;
         Vector3 headUp = headBogiePoint.rotation * Vector3.up;

@@ -59,6 +59,12 @@ public class TrainModel : MonoBehaviour
     [Header("Vagon lamps")]
     [SerializeField] protected TrainLampController alarmLampController;
     [SerializeField] protected TrainLampController regularLampController;
+    [SerializeField] protected Color lampColor = Color.white;
+
+    [Header("Sounds")]
+    [SerializeField] AudioSource bpsnSource;
+    [SerializeField] AudioSource brakeReleaseSource;
+    [SerializeField] AudioSource accelerateEngineSource;
 
     bool regularLampsOn = false;
     
@@ -106,7 +112,16 @@ public class TrainModel : MonoBehaviour
     public void SetBraking(bool b) => braking = b;
 
     public bool IsReleasing() => releasing;
-    public void SetReleasing(bool r) => releasing = r;
+    public void SetReleasing(bool r)
+    {
+        releasing = r;
+        if (r && (GetBrakeStrength() > 0.1f) && (brakeReleaseSource != null))
+        {
+            brakeReleaseSource.volume = GetBrakeStrength();
+            brakeReleaseSource.time = 0f;
+            brakeReleaseSource.Play();
+        }
+    }
 
     public bool IsCompressorActive() => compressorActive;
     public void SetCompressorActive(bool a) => compressorActive = a;
@@ -246,6 +261,8 @@ public class TrainModel : MonoBehaviour
     protected virtual void Init()
     {
         InitializeCurrentSpline();
+        alarmLampController.SetColor(lampColor);
+        regularLampController.SetColor(lampColor);
     }
 
     public virtual void InitializeCurrentSpline()
@@ -271,6 +288,14 @@ public class TrainModel : MonoBehaviour
     private void Update()
     {
         UpdateState();
+        UpdateSounds();
+    }
+
+    protected virtual void UpdateSounds()
+    {
+        bool poweredUp = IsPoweredUp();
+        if ((bpsnSource != null) && (bpsnSource.mute != !poweredUp))
+            bpsnSource.mute = !poweredUp;
     }
 
     protected virtual void UpdateState()

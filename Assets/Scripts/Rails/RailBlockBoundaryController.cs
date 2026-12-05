@@ -20,13 +20,14 @@ public class RailBlockBoundaryController : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.transform.TryGetComponent(out TrainJunctionRegister tjr)) return;
+        TrainModel model = tjr.GetModel();
+        float splineDirectionSign = model.GetSplineDirectionSign();
         if (oneDirectional)
         {
-            if (Vector3.Dot(transform.forward, other.transform.forward) <= 0f) return;
+            if (Vector3.Dot(transform.forward, other.transform.forward) * splineDirectionSign <= 0f) return;
         }
         if (input)
         {
-            TrainModel model = tjr.GetModel();
             linkedRailBlock.AddOccupier(model);
         }
     }
@@ -34,13 +35,14 @@ public class RailBlockBoundaryController : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         if (!other.transform.TryGetComponent(out TrainJunctionRegister tjr)) return;
+        TrainModel model = tjr.GetModel();
+        float splineDirectionSign = model.GetSplineDirectionSign();
         if (oneDirectional)
         {
-            if (Vector3.Dot(transform.forward, other.transform.forward) <= 0f) return;
+            if (Vector3.Dot(transform.forward, other.transform.forward) * splineDirectionSign <= 0f) return;
         }
         if (output)
         {
-            TrainModel model = tjr.GetModel();
             linkedRailBlock.RemoveOccupier(model);
         }
     }

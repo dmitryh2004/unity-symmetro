@@ -22,6 +22,11 @@ public class LightRenderController : MonoBehaviour
         shouldBeEnabled = enabled;
     }
 
+    public void SetLightColor(Color color)
+    {
+        lightComponent.color = color;
+    }
+
     void UpdateLight()
     {
         cameraFovCos = Mathf.Cos(renderCamera.fieldOfView * Mathf.Deg2Rad); // update camera fov
