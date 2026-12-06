@@ -15,7 +15,7 @@ public class SvetoforBlockController : MonoBehaviour
 
     private void Start()
     {
-        SetState(0);
+        // SetState(0);
     }
 
     private void ApplyState(int index)
@@ -33,5 +33,6 @@ public class SvetoforBlockController : MonoBehaviour
             Debug.LogWarning($"{gameObject.name}: Attempted to set state = {index} (available states - 0-{states.Count - 1})");
         }
         ApplyState(index);
+        Debug.Log($"{gameObject.name}: state {index} applied");
     }
 }

@@ -242,7 +242,7 @@ public class HeadTrainModel : TrainModel
             else if (endIsDeadEnd) remainingDistance = deadEndPosition - currentSplineDistance;
 
             remainingDistance = Mathf.Clamp(remainingDistance, 0f, remainingDistance);
-            Debug.Log($"remaining distance = {remainingDistance} m");
+            // Debug.Log($"remaining distance = {remainingDistance} m");
 
             float deadEndAllowedSpeed = Mathf.Sqrt(2 * brakingDeceleration * remainingDistance);
             maxAllowedSpeed = Mathf.Min(maxAllowedSpeed, deadEndAllowedSpeed);

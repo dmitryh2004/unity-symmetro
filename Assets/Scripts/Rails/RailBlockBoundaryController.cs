@@ -24,10 +24,12 @@ public class RailBlockBoundaryController : MonoBehaviour
         float splineDirectionSign = model.GetSplineDirectionSign();
         if (oneDirectional)
         {
-            if (Vector3.Dot(transform.forward, other.transform.forward) * splineDirectionSign <= 0f) return;
+            Debug.Log($"{gameObject.name}: forward = {transform.forward}, other forward = {other.transform.forward}, dot = {Vector3.Dot(transform.forward, other.transform.forward)}, spline direction sign = {splineDirectionSign}");
+            if ((Vector3.Dot(transform.forward, other.transform.forward) * splineDirectionSign) <= 0f) return;
         }
         if (input)
         {
+            Debug.Log($"{gameObject.name}: adding occupier");
             linkedRailBlock.AddOccupier(model);
         }
     }
@@ -39,10 +41,12 @@ public class RailBlockBoundaryController : MonoBehaviour
         float splineDirectionSign = model.GetSplineDirectionSign();
         if (oneDirectional)
         {
-            if (Vector3.Dot(transform.forward, other.transform.forward) * splineDirectionSign <= 0f) return;
+            Debug.Log($"{gameObject.name}: forward = {transform.forward}, other forward = {other.transform.forward}, dot = {Vector3.Dot(transform.forward, other.transform.forward)}, spline direction sign = {splineDirectionSign}");
+            if ((Vector3.Dot(transform.forward, other.transform.forward) * splineDirectionSign) <= 0f) return;
         }
         if (output)
         {
+            Debug.Log($"{gameObject.name}: removing occupier");
             linkedRailBlock.RemoveOccupier(model);
         }
     }
