@@ -7,6 +7,7 @@ public class SeatableEntityMover : MonoBehaviour
 
     [Header("Input velocity in local space of zone")]
     public Vector3 inputVelocityLocal; // то, что ты задаёшь как "скорость игрока"
+    public Vector3 lastLocalPosition;
 
     private Rigidbody rb;
 
@@ -18,6 +19,18 @@ public class SeatableEntityMover : MonoBehaviour
     public void SetZone(EntityAttachmentZone zone)
     {
         CurrentZone = zone;
+    }
+
+    public void SaveLocalPosition()
+    {
+        lastLocalPosition = CurrentZone.transform.InverseTransformPoint(transform.position);
+    }
+
+    public void RestoreLocalPosition()
+    {
+        Vector3 newPosition = CurrentZone.transform.TransformPoint(lastLocalPosition);
+        // transform.position = newPosition;
+        if (rb != null) rb.position = newPosition;
     }
 
     private void FixedUpdate()

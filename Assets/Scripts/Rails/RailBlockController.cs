@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class RailBlockController : MonoBehaviour
 {
-    [SerializeField] RailBlockController prev1, prev2, prev3, prev4;
+    [SerializeField] protected RailBlockController prev1;
     [Space]
-    [SerializeField] RailBlockController next1, next2, next3, next4;
+    [SerializeField] protected RailBlockController next1;
     [Space]
     [SerializeField] bool occupied = false;
     [SerializeField] List<TrainModel> occupiers = new();
-    [SerializeField] List<SvetoforBlockController> linkedSvetofors = new();
+    [SerializeField] protected List<SvetoforBlockController> linkedSvetofors = new();
     [Tooltip("Максимальная скорость на участке в км/ч")][SerializeField] float maxAllowedSpeed = 60f;
     [Tooltip("Флаг отсутствия частоты")][SerializeField] bool isOch = false;
 
@@ -17,13 +17,20 @@ public class RailBlockController : MonoBehaviour
     public float MaxAllowedSpeed => maxAllowedSpeed / 3.6f;
     public bool IsOch => isOch;
     public bool IsOccupied() => occupied;
-    public virtual int GetNumberOfFreeNextBlocks()
+    public virtual RailBlockController GetNextBlock() => next1;
+    public virtual RailBlockController GetPrevBlock() => prev1;
+    public virtual int GetNumberOfFreeNextBlocks() // включая себя
     {
         if (IsOccupied()) return 0;
-        if (next1 != null && next1.IsOccupied()) return 1;
-        if (next2 != null && next2.IsOccupied()) return 2;
-        if (next3 != null && next3.IsOccupied()) return 3;
-        if (next4 != null && next4.IsOccupied()) return 4;
+        RailBlockController nextBlock = next1;
+        if (nextBlock == null || nextBlock.IsOccupied()) return 1;
+        for (int k = 2; k <= 4; k++)
+        {
+            nextBlock = nextBlock.GetNextBlock();
+            // Debug.Log($"{gameObject.name}: k = {k}, occupied: {nextBlock.IsOccupied()}");
+            if (nextBlock == null || nextBlock.IsOccupied()) return k;
+        }
+
         return 4;
     }
 
@@ -34,10 +41,7 @@ public class RailBlockController : MonoBehaviour
             occupiers.Add(occupier);
             occupied = true;
             UpdateSvetofors();
-            if (prev1 != null) prev1.UpdateSvetofors();
-            if (prev2 != null) prev2.UpdateSvetofors();
-            if (prev3 != null) prev3.UpdateSvetofors();
-            if (prev4 != null) prev4.UpdateSvetofors();
+            UpdatePreviousBlocks();
         }
     }
 
@@ -50,24 +54,48 @@ public class RailBlockController : MonoBehaviour
         }
         occupied = occupiers.Count > 0;
         UpdateSvetofors();
-        if (prev1 != null) prev1.UpdateSvetofors();
-        if (prev2 != null) prev2.UpdateSvetofors();
-        if (prev3 != null) prev3.UpdateSvetofors();
-        if (prev4 != null) prev4.UpdateSvetofors();
+        UpdatePreviousBlocks();
     }
 
-    public void UpdateSvetofors()
+    public virtual List<RailBlockController> GetPossiblePreviousBlocksList(int depth = 4)
     {
+        if (depth == 0 || prev1 == null) return new List<RailBlockController>();
+        List<RailBlockController> ppbl = new ();
+        if (depth == 1)
+        {
+            ppbl.Add(prev1);
+            return ppbl;
+        }
+        ppbl = prev1.GetPossiblePreviousBlocksList(depth - 1);
+        ppbl.Add(prev1);
+        return ppbl;
+    }
+
+    public virtual void UpdatePreviousBlocks()
+    {
+        List<RailBlockController> prevBlocks = GetPossiblePreviousBlocksList();
+        foreach (RailBlockController prevBlock in prevBlocks) prevBlock.UpdateSvetofors();
+    }
+
+    public virtual void UpdateSvetofors()
+    {
+        int freeNextBlocks = GetNumberOfFreeNextBlocks();
+        Debug.Log($"{gameObject.name}: number of free next blocks = {freeNextBlocks}");
         foreach (SvetoforBlockController svetofor in linkedSvetofors)
         {
-            svetofor.SetState(GetNumberOfFreeNextBlocks());
+            svetofor.SetState(freeNextBlocks);
         }
         foreach (TrainModel tm in occupiers)
         {
             if (tm is HeadTrainModel htm && htm.IsActive())
             {
-                htm.SetRailBlockAllowedSpeed(MaxAllowedSpeed, IsOch, next1?.MaxAllowedSpeed, next1?.IsOch);
+                htm.SetRailBlockAllowedSpeed(MaxAllowedSpeed, IsOch, GetNextBlock()?.MaxAllowedSpeed, GetNextBlock()?.IsOch);
             }
         }
+    }
+
+    private void Start()
+    {
+        UpdateSvetofors();
     }
 }

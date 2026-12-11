@@ -525,8 +525,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7474742017243796330}
   - {fileID: 7430784374630264180}
+  - {fileID: 7474742017243796330}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4147726564041107654
@@ -541,19 +541,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 835e7b28289ff42449313874122457aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  upperSvetofor: {fileID: 8790155730440541751}
-  lowerSvetofor: {fileID: 2106630191266077349}
+  upperSvetofor: {fileID: 2106630191266077349}
+  lowerSvetofor: {fileID: 8790155730440541751}
   states:
   - upperSvetoforState: 0
     lowerSvetoforState: 0
-  - upperSvetoforState: 0
-    lowerSvetoforState: 1
-  - upperSvetoforState: 2
-    lowerSvetoforState: 1
-  - upperSvetoforState: 1
-    lowerSvetoforState: 1
   - upperSvetoforState: 1
     lowerSvetoforState: 0
+  - upperSvetoforState: 1
+    lowerSvetoforState: 2
+  - upperSvetoforState: 1
+    lowerSvetoforState: 1
+  - upperSvetoforState: 0
+    lowerSvetoforState: 1
 --- !u!1 &4644915808563071720
 GameObject:
   m_ObjectHideFlags: 0

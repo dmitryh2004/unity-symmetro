@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviour, SeatableEntity
     private TrainSeat currentSeat = null;
     private TrainEngine currentTrainEngine = null;
     private HeadTrainController currentTrainController = null;
-    private SeatableEntityMover seatableEntityMover;
+    [SerializeField] private SeatableEntityMover seatableEntityMover;
 
     private PlayerControls controls;
     // PlayerInventoryController inventoryController;
@@ -229,6 +229,8 @@ public class PlayerMovement : MonoBehaviour, SeatableEntity
 
     public void Seat(TrainSeat seat)
     {
+        if (isSeated) return; // если уже сидим, то ничего не делаем
+
         isSeated = true;
         currentSeat = seat;
 
@@ -245,6 +247,8 @@ public class PlayerMovement : MonoBehaviour, SeatableEntity
 
     public void StandUp()
     {
+        if (!isSeated) return; // если уже стоим - ничего не делаем
+
         isSeated = false;
         currentSeat = null;
         InputActionMapSwitcher.Instance.SwitchMap("Movement");

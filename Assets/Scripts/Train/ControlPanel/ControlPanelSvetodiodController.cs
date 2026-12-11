@@ -3,6 +3,7 @@ using UnityEngine;
 public class ControlPanelSvetodiodController : MonoBehaviour
 {
     [SerializeField] Color color;
+    [SerializeField] float intensity = 1f;
     [SerializeField] float blinkPeriod = 0.5f;
     Material material;
     [SerializeField] bool active = false;
@@ -39,7 +40,7 @@ public class ControlPanelSvetodiodController : MonoBehaviour
 
     void UpdateLights()
     {
-        material.SetColor("_EmissionColor", (active && currentBlinkState) ? color : Color.black);
+        material.SetColor("_EmissionColor", (active && currentBlinkState) ? color * intensity : Color.black);
         timer = 0f;
     }
 
@@ -57,6 +58,7 @@ public class ControlPanelSvetodiodController : MonoBehaviour
         else
         {
             timer = 0f;
+            currentBlinkState = true;
         }
     }
 }

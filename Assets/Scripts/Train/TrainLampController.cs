@@ -15,6 +15,12 @@ public class TrainLampController : MonoBehaviour
         SetState(false);
     }
 
+    public void SetColor(Color color)
+    {
+        this.color = color;
+        UpdateLamp();
+    }
+
     public bool IsActive() => active;
 
     public void SetState(bool newState) {
@@ -27,6 +33,7 @@ public class TrainLampController : MonoBehaviour
 
         foreach(LightRenderController light in lights) {
             light.SetShouldBeEnabled(active);
+            light.SetLightColor(color);
         }
     }
 }

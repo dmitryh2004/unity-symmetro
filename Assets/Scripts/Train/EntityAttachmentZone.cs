@@ -51,6 +51,22 @@ public class EntityAttachmentZone : MonoBehaviour
         return false;
 	}
 
+    public void SaveEntityPositions()
+    {
+        foreach (SeatableEntityMover seatableEntityMover in _entitiesInside)
+        {
+            seatableEntityMover.SaveLocalPosition();
+        }
+    }
+
+    public void RestoreEntityPositions()
+    {
+        foreach (SeatableEntityMover seatableEntityMover in _entitiesInside)
+        {
+            seatableEntityMover.RestoreLocalPosition();
+        }
+    }
+
     public Vector3 WorldVelocity { get; private set; }
     public Vector3 WorldAngularVelocity { get; private set; }
 

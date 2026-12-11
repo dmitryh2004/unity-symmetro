@@ -6,7 +6,7 @@ public class RailBlockBoundaryController : MonoBehaviour
     [SerializeField] RailBlockController linkedRailBlock;
     [SerializeField] bool input = false, output = false;
 
-    [Tooltip("Åñëè âêëþ÷åí, òî áëîê áóäåò ðåãèñòðèðîâàòü ïðîõîä òîëüêî â îäíó ñòîðîíó (åñëè dot(forward âàãîíà, forward áëîêà) > 0)")]
+    [Tooltip("Ð•ÑÐ»Ð¸ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½, Ñ‚Ð¾ Ð±Ð»Ð¾Ðº Ð±ÑƒÐ´ÐµÑ‚ Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¾Ñ…Ð¾Ð´ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð² Ð¾Ð´Ð½Ñƒ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ñƒ (ÐµÑÐ»Ð¸ dot(forward Ð²Ð°Ð³Ð¾Ð½Ð°, forward Ð±Ð»Ð¾ÐºÐ°) > 0)")]
     [SerializeField] bool oneDirectional = false;
 
     [SerializeField] float splinePosition;
@@ -20,13 +20,16 @@ public class RailBlockBoundaryController : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.transform.TryGetComponent(out TrainJunctionRegister tjr)) return;
+        TrainModel model = tjr.GetModel();
+        Vector3 speedVector = model.GetCurrentSpeedVector();
         if (oneDirectional)
         {
-            if (Vector3.Dot(transform.forward, other.transform.forward) <= 0f) return;
+            Debug.Log($"{gameObject.name}: forward = {transform.forward}, model csv = {speedVector}, dot = {Vector3.Dot(transform.forward, speedVector)}");
+            if (Vector3.Dot(transform.forward, speedVector) <= 0f) return;
         }
         if (input)
         {
-            TrainModel model = tjr.GetModel();
+            Debug.Log($"{gameObject.name}: adding occupier");
             linkedRailBlock.AddOccupier(model);
         }
     }
@@ -34,13 +37,16 @@ public class RailBlockBoundaryController : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         if (!other.transform.TryGetComponent(out TrainJunctionRegister tjr)) return;
+        TrainModel model = tjr.GetModel();
+        Vector3 speedVector = model.GetCurrentSpeedVector();
         if (oneDirectional)
         {
-            if (Vector3.Dot(transform.forward, other.transform.forward) <= 0f) return;
+            Debug.Log($"{gameObject.name}: forward = {transform.forward}, model csv = {speedVector}, dot = {Vector3.Dot(transform.forward, speedVector)}");
+            if (Vector3.Dot(transform.forward, speedVector) <= 0f) return;
         }
         if (output)
         {
-            TrainModel model = tjr.GetModel();
+            Debug.Log($"{gameObject.name}: removing occupier");
             linkedRailBlock.RemoveOccupier(model);
         }
     }
