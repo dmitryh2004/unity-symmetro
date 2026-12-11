@@ -315,8 +315,7 @@ public class HeadTrainModel : TrainModel
 
         CalculateVagonTransformByBogies(this, headCenterHistoryDist, out Vector3 headCenterPos, out Quaternion finalHeadRotation, out Quaternion frontBogieRot, out Quaternion rearBogieRot);
 
-        rb.MovePosition(headCenterPos);
-        rb.MoveRotation(finalHeadRotation);
+        this.MoveVagonExplicitly(headCenterPos, finalHeadRotation);
         ApplyBogiesRotation(this, frontBogieRot, rearBogieRot);
 
         // 5. Позиционирование ведомых вагонов по тележкам через историю

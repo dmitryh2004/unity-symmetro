@@ -364,6 +364,8 @@ public class TrainModel : MonoBehaviour
     // Этот метод вызывает голова поезда, передавая вычисленные из истории мировые координаты
     public void MoveVagonExplicitly(Vector3 worldPosition, Quaternion worldRotation)
     {
+        SetCurrentSpeedVector((worldPosition - rb.position) / Time.fixedDeltaTime);
+
         rb.MovePosition(worldPosition);
         rb.MoveRotation(worldRotation);
     }
